@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog | Toolora</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#fff;color:#252525;line-height:1.7}
+header{background:#f3edff;padding:22px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dfd0ff}
+.logo{font-size:30px;font-weight:800;color:#4933b8;display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-badge{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;background:#6254e7;color:#fff;border-radius:50%;font-size:18px}
+header nav{display:flex;gap:24px}
+header nav a{color:#432080;text-decoration:none;font-size:15px;font-weight:600}
+.hero{text-align:center;padding:60px 20px;background:linear-gradient(135deg,#eee7ff,#e2d5ff)}
+.hero h1{font-size:40px;color:#51219a;margin-bottom:10px}
+.blog-section{padding:50px 8%;max-width:1250px;margin:auto}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.blog-card{background:#fff;border:1px solid #e7e0fb;border-radius:16px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 4px 14px rgba(86,48,189,.06)}
+.blog-tag{background:#efe8ff;color:#51219a;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:700;display:inline-block;width:fit-content}
+.blog-card h3{font-size:20px;color:#302052;margin:12px 0}
+.read-btn{color:#6254e7;font-size:15px;font-weight:700;text-decoration:none;margin-top:15px;display:inline-block}
+.full-article{display:none;background:#fff;border:1px solid #e4d8ff;border-radius:18px;padding:35px;max-width:850px;margin:0 auto;box-shadow:0 6px 24px rgba(86,48,189,.08)}
+.full-article:target{display:block}
+.blog-section:has(.full-article:target) .blog-grid{display:none}
+.back-btn{display:inline-block;background:#ede6ff;color:#4a1d91;padding:8px 16px;border-radius:8px;font-weight:700;text-decoration:none;margin-bottom:20px}
+.full-article h2{color:#51219a;font-size:28px;margin:10px 0}
+.full-article h3{color:#4933b8;font-size:19px;margin:18px 0 8px}
+.full-article p{color:#333;font-size:16px;margin-bottom:14px}
+.aff-link{color:#0055ff;background:#eef4ff;border:1px solid #c7dcff;padding:2px 8px;border-radius:6px;font-weight:700;text-decoration:underline}
+.modal-cta{display:inline-block;margin-top:12px;padding:12px 24px;background:#6254e7;color:#fff;text-decoration:none;border-radius:10px;font-weight:700}
+.pre-footer{background:#f9f6ff;text-align:center;padding:40px 20px;border-top:1px solid #ece3ff;color:#554477}
+footer{background:#f7f2ff;color:#51416d;padding:45px 7% 25px;border-top:1px solid #e7d8ff;text-align:center}
+@media(max-width:900px){.blog-grid{grid-template-columns:1fr}}
+.pre-footer{background:#f9f6ff;text-align:center;padding:45px 20px;border-top:1px solid #ece3ff;color:#554477;font-size:16px}
+.pre-footer p{max-width:750px;margin:0 auto}
+footer.site-footer{background-color:#f7f2ff;color:#51416d;padding:75px 7% 30px;border-top:1px solid #e7d8ff;text-align:left}
+footer.site-footer .footer-container{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px;max-width:1300px;margin:0 auto}
+footer.site-footer .footer-brand p{color:#75658d;font-size:15px;line-height:1.8;max-width:300px;margin-top:12px}
+footer.site-footer .footer-socials{display:flex;gap:10px;margin-top:15px}
+footer.site-footer .footer-socials a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;color:#fff;text-decoration:none;font-weight:bold}
+footer.site-footer .footer-socials a.facebook{background:#1877F2}
+footer.site-footer .footer-socials a.youtube{background:#FF0000}
+footer.site-footer .footer-socials a.twitter{background:#000}
+footer.site-footer .footer-socials a.linkedin{background:#0A66C2}
+footer.site-footer .footer-socials a.pinterest{background:#E60023}
+footer.site-footer .footer-column{display:flex;flex-direction:column;gap:15px;border-left:2px solid #c69aef;padding-left:25px}
+footer.site-footer .footer-column h3{color:#54238e;font-size:19px;font-weight:700}
+footer.site-footer .footer-column a{color:#625080;font-size:15px;text-decoration:none}
+footer.site-footer .footer-bottom{text-align:center;margin-top:35px;padding-top:20px;border-top:1px solid #d8b9f2;color:#685184}
+@media(max-width:900px){footer.site-footer .footer-container{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header>
+<a href="index.html" class="logo"><span class="logo-badge">🔧</span><span>Toolora</span></a>
+<nav><a href="index.html">Home</a><a href="index.html#tools">Tools</a><a href="blog.html">Blog</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+</header>
+<section class="hero"><h1>Toolora Blog</h1><p>Helpful guides, tips and tutorials to make everyday digital tasks easier.</p></section>
+<section class="blog-section" id="all">
+<div class="blog-grid">
+<div class="blog-card"><div><span class="blog-tag">Text & Writing</span><h3>How to Use Online Text Tools to Fix Your Writing</h3><p>Learn how word counters and text formatters help you write cleaner content faster.</p></div><a href="#art1" class="read-btn">Read Article →</a></div>
+<div class="blog-card"><div><span class="blog-tag">Image Optimization</span><h3>How to Compress Images Online Without Losing Clear Look</h3><p>Discover how reducing image file sizes speeds up your website on mobile devices.</p></div><a href="#art2" class="read-btn">Read Article →</a></div>
+<div class="blog-card"><div><span class="blog-tag">SEO Basics</span><h3>Why Website SEO Is Important for Organic Growth</h3><p>Understand meta tags, sitemaps, and keyword density so search engines rank your pages.</p></div><a href="#art3" class="read-btn">Read Article →</a></div>
+<div class="blog-card"><div><span class="blog-tag">PDF Productivity</span><h3>Basic PDF Tricks: Merge, Separate & Shrink Documents</h3><p>Learn how to combine multiple reports and shrink heavy PDF files in seconds.</p></div><a href="#art4" class="read-btn">Read Article →</a></div>
+<div class="blog-card"><div><span class="blog-tag">Online Security</span><h3>How to Create Strong, Unbreakable Passwords</h3><p>Follow simple security rules to protect your online accounts.</p></div><a href="#art5" class="read-btn">Read Article →</a></div>
+<div class="blog-card"><div><span class="blog-tag">Smart Finance</span><h3>Smart Financial Planning with Free Online Calculators</h3><p>See how loan EMI and savings tools help you make better money decisions.</p></div><a href="#art6" class="read-btn">Read Article →</a></div>
+<div class="blog-card"><div><span class="blog-tag">Online Privacy</span><h3>How to Keep Safe When Using Free Web Tools</h3><p>Learn simple steps to protect your private files and stay safe on free websites.</p></div><a href="#art7" class="read-btn">Read Article →</a></div>
+</div>
+
+<article class="full-article" id="art1">
+<a href="#all" class="back-btn">← Back to All Articles</a><br>
+<span class="blog-tag">Text & Writing • 4 min read</span>
+<h2>How to Use Online Text Tools to Fix Your Writing</h2>
+<p>Creating simple and clean text is helpful if you are a student working on an essay, a blogger writing a new post, or a staff member typing an important email. Most writers waste a lot of time cleaning up small spacing errors or checking word count by hand, which slows down their daily work.</p>
+<p>Luckily, free online text tools make writing and fixing text very simple. Without buying costly software, you can open simple online tools on your phone or computer and clean up your work in a few seconds.</p>
+<h3>1. Stay On Track Using a Word Counter</h3>
+<p>Every school essay, job form, and social media post has a word or character limit. Writing a very short text can make your work look unfinished, while writing extra words can make your text get cut off. Our free Word Counter shows your exact word count, character count, and sentence count while you type.</p>
+<h3>2. Clean Broken Text with Space and Case Tools</h3>
+<p>If you paste text from a PDF file or an email, it often comes with extra spaces, broken lines, or random capital letters. Cleaning up these mistakes line by line takes a lot of hard work. With tools like Remove Extra Spaces and Case Converter (<a href="https://tubemagic.com" target="_blank" rel="nofollow sponsored" class="aff-link">Try TubeMagic AI</a>), you can clean up broken text into neat, well-written lines with a single click.</p>
+<h3>3. Write Clearly By Using Readability and Grammar Tools</h3>
+<p>A good article should be easy for people to read and understand. Long, difficult sentences often make it hard for people to follow. By running your draft using a Readability Checker or Grammar Checker, you can find hard-to-read parts and basic spelling mistakes before you upload or send your work.</p>
+<h3>4. Compare Drafts and Save Time</h3>
+<p>If you are changing an important document and want to see what changed between your first draft and the edited copy, a Text Compare Tool points out every update right away. This helps you catch every important detail during changes.</p>
+<h3>Conclusion</h3>
+<p>You do not need to be an experienced writer to produce clean, neat documents (<a href="https://digistore24.com" target="_blank" rel="nofollow sponsored" class="aff-link">Try Remixable Builder</a>). Using simple online text tools on Toolora, you can save time, avoid everyday typing errors, and present your ideas clearly.</p>
+<a href="index.html#tools" class="modal-cta">Explore Text Tools →</a>
+</article>
+
+<article class="full-article" id="art2">
+<a href="#all" class="back-btn">← Back to All Articles</a><br>
+<span class="blog-tag">Image Optimization • 3 min read</span>
+<h2>How to Compress Images Online Without Losing Clear Look</h2>
+<p>High-quality photos from new phones and cameras look very nice, but their file sizes are many times too big. When you try to send a 5MB or 10MB picture to an internet job form, a college school form, or your personal website, you often see upload mistakes or slow opening times.</p>
+<p>The good news is, you do not need paid photo apps like Photoshop to make your photos lighter. Using a free online Image Compressor helps you lower image file sizes in a few seconds and keep the photo clear and bright.</p>
+<h3>1. Why Big Image Files Hold Back Your Work</h3>
+<p>Large photo files can cause issues in daily online work. If you run a blog or online shop, large photos make your pages load slowly (<a href="https://hostinger.com" target="_blank" rel="nofollow sponsored" class="aff-link">Get Hostinger 20% Off</a>), mostly for people with mobile internet. Many job sites, government websites, and email apps also only allow files to 500KB or 1MB, and saving hundreds of large photos fast fills up your phone storage.</p>
+<h3>2. How Online Image Making Photos Lighter Works</h3>
+<p>Smart online tools make sizes by taking out extra hidden data inside the photo file and fixing colors softly. To the human eye, the smaller picture looks nearly the same as the first photo, even though the file size becomes 50% to 80% smaller.</p>
+<h3>3. Easy Steps to Shrink a Photo on Toolora</h3>
+<p>You can shrink any JPG, PNG, or WebP picture right in your browser without signing up. Just open the Image Compressor tool on Toolora, pick the photo from your device, set the clear look level near 70% to 80%, and save your lighter photo in a second.</p>
+<h3>4. Helpful Tip: Resize Your Photo First</h3>
+<p>At times a photo is heavy just because its width and height are very big, like 4000 dots wide when you only need 1200 pixels. Using an Image Resizer first to fix the size and then using the Image Compressor will give you the lightest file size with a very clear look.</p>
+<h3>Final Thoughts</h3>
+<p>Making photo files smaller is one of the simplest ways to save time and stop upload issues (<a href="https://digistore24.com" target="_blank" rel="nofollow sponsored" class="aff-link">Try Remixable AI</a>). With free online tools on Toolora, your photos stay on your phone or computer during the process, keeping your private photos safe and ready to share any place.</p>
+<a href="index.html#tools" class="modal-cta">Try Image Compressor →</a>
+</article>
+
+<article class="full-article" id="art3">
+<a href="#all" class="back-btn">← Back to All Articles</a><br>
+<span class="blog-tag">SEO Basics • 5 min read</span>
+<h2>Why Website SEO Is Important for Organic Growth</h2>
+<p>Making a good website is only the first step. If people can't find your pages when they search on Google, your hard work will not reach the right people. This is where Search Engine Setting up well, or SEO, plays a very big part. SEO easily means fixing your website pages plainly so search engines can understand what your content is about and show it to people searching for answers.</p>
+<h3>1. Write Simple Meta Titles and Descriptions</h3>
+<p>Every time your page shows up in Google search results, people see two top things: the page title and a short info under it. If these words are not there or are too long, Google may hide the end. Using a free Meta Tag Maker (<a href="https://convertri.com" target="_blank" rel="nofollow sponsored" class="aff-link">Join 7-Figure ELITE</a>) helps you put your titles under 60 letters and spaces and your short info below 160 characters so they look neat and bring more clicks.</p>
+<h3>2. Help Search Engines Find Your Pages Using a Sitemap</h3>
+<p>A new website mostly has lots of pages that search engines must find. An XML sitemap works like a simple map of your site showing all your main pages in one place. You can make a neat file in seconds with an XML Sitemap Generator and submit it to Google Search Console so your pages show up on Google faster.</p>
+<h3>3. Manage Crawlers With a Robots.txt File</h3>
+<p>Every website has some system files or hidden folders that do not need to show to everyone in search results. An easy Robots.txt Generator helps you tell search engine Google tools which pages to check and which ones to leave out (<a href="https://hostinger.com" target="_blank" rel="nofollow sponsored" class="aff-link">Get Hostinger Hosting</a>), keeping your site neat and tidy.</p>
+<h3>4. Check Your Keyword Right Mix</h3>
+<p>Putting the right words in your headings and lines helps readers and search engines understand your topic. However, writing the same word again and again too much makes your text look fake. Checking your post with a Keyword Density Checker helps you keep a good, normal mix of words.</p>
+<h3>Final Words</h3>
+<p>You do not need to be a technical pro to improve your website search reach. By using free SEO tools on Toolora, you can set simple tags, create sitemaps, and help your website grow slowly and easily.</p>
+<a href="index.html#tools" class="modal-cta">Open SEO Tools →</a>
+</article>
+
+<article class="full-article" id="art4">
+<a href="#all" class="back-btn">← Back to All Articles</a><br>
+<span class="blog-tag">PDF Productivity • 4 min read</span>
+<h2>Basic PDF Tricks: Merge, Separate & Shrink Documents</h2>
+<p>PDF files are used in all places today, from school work and bank papers to office files and job CVs. While PDFs are very good for saving your document design safe on any phone or PC, changing or arranging them can at times feel hard without buying software. Good news is, free online PDF tools let you handle your documents in seconds with no downloading big apps or sending private files to random websites.</p>
+<h3>1. Join Many Files with a PDF Merger</h3>
+<p>Sharing five or six different PDF bills or sheets in an email can mix up the person getting them. Using a PDF Merger lets you put many files together into one neat PDF document in the right steps you want.</p>
+<h3>2. Take Out Main Pages with a PDF Splitter</h3>
+<p>At times you have a 50-page book or file, and you just need to share two or three exact pages (<a href="https://tubemagic.com" target="_blank" rel="nofollow sponsored" class="aff-link">Try TubeMagic Suite</a>). Rather than sharing the full big file, a PDF Splitter helps you choose and keep only the pages you really need.</p>
+<h3>3. Make Smaller Large Files With a PDF Shrinker</h3>
+<p>Photo pages and PDFs with lots of photos mostly get too big for web forms or to send by email. Putting your file inside a PDF Compressor lowers the file size fast while saving the words clear and simple to read.</p>
+<h3>4. Keep Your Private Documents Private</h3>
+<p>Lots of people fear sending personal IDs, bills, or work papers to unknown websites (<a href="https://digistore24.com" target="_blank" rel="nofollow sponsored" class="aff-link">Get Remixable Builder</a>). New web tools work on your PDF files right on your personal phone or computer, showing your personal documents remain safe in your hands.</p>
+<h3>Conclusion</h3>
+<p>Handling daily files does not need to be slow or costly. With easy online PDF tools on Toolora, you can join, split, and shrink your documents any time in only a couple of clicks.</p>
+<a href="index.html#tools" class="modal-cta">Use PDF Tools →</a>
+</article>
+<article class="full-article" id="art5">
+<a href="#all" class="back-btn">← Back to All Articles</a><br>
+<span class="blog-tag">Online Security • 4 min read</span>
+<h2>How to Make Strong, Safe Passwords</h2>
+<p>Usually, millions of people pick easy passwords like their date of birth, phone number, or nickname to open their email, bank, and social apps accounts. Even though easy passwords are easy to keep in mind, fast computer tools can figure them out right away. Keeping your private details safe starts by making strong, different passwords for each site you open.</p>
+
+<h3>1. Keep Your Password Big and Mixed</h3>
+<p>Small passwords are very easy for bad people to open. Safety helpers always say to use not less than 12 to 16 letters and numbers. A really good password puts together capital letters, small letters, numbers, and signs like @, #, or $. Rather than thinking of one by hand, using a free Password Generator (<a href="https://ingeniuswave.com" target="_blank" rel="nofollow sponsored" class="aff-link">Try The Genius Wave</a>) makes fresh mixes that nobody can find.</p>
+
+<h3>2. Do Not Use the Same Password Twice</h3>
+<p>Lots of people use one single password on their email, shopping apps, and work accounts. Even if one tiny website has a safety problem, bad people quickly try that same email and password on all your rest of the accounts. Always use a different password for each main account.</p>
+
+<h3>3. Try Easy-to-Remember Word Lines</h3>
+<p>If big mixed letters are tough to write on your phone, use a word line instead. Pick four normal words and put numbers and signs with them, such as <em>GreenTree#84Mountain!</em>. This way is simple for people to keep in mind, yet very hard for computers to break.</p>
+
+<h3>4. Keep Your Browser Tools Safe and Private</h3>
+<p>While making passwords online, do not open strange websites that save your data on their computers (<a href="https://joinaimarketers.club" target="_blank" rel="nofollow sponsored" class="aff-link">Join AI Marketers Club</a>). All safety tools on Toolora run right on your own screen, meaning your generated passwords stay on your phone or PC.</p>
+
+<h3>Conclusion</h3>
+<p>Good web safety does not need paid software or deep computer knowledge. By making 16-character mixed passwords and not using the same one again, you can keep your accounts and secret details fully safe.</p>
+<a href="index.html#tools" class="modal-cta">Generate Password →</a>
+</article>
+
+<article class="full-article" id="art6">
+<a href="#all" class="back-btn">← Back to All Articles</a><br>
+<span class="blog-tag">Smart Finance • 4 min read</span>
+<h2>Easy Money Planning with Free Online Calculators</h2>
+<p>If you want to buy a new home, start a small shop, or save money for your home and family, thinking without math can cause money loss. Lots of people get loans or start monthly payment plans without knowing how much added money they will pay over time. Free calculators show you the right numbers plainly before taking any big step.</p>
+
+<h3>1. See Monthly Payments With a Loan & EMI Calculator</h3>
+<p>Before getting a personal loan, car loan, or home loan, it is smart to check if the monthly payment matches your monthly money. A Loan EMI Calculator tells your true monthly payment, total added fee, and total return money in seconds so you only take what you can easily return (<a href="https://mylottochamp24.com" target="_blank" rel="nofollow sponsored" class="aff-link">Try LottoChamp AI Tool</a>).</p>
+
+<h3>2. Watch Your Saved Money Grow Slowly</h3>
+<p>Money saved each month can become a large sum over a few years when your savings earn added gain each year (<a href="https://wealthsignaloriginal.com" target="_blank" rel="nofollow sponsored" class="aff-link">Activate The Wealth Signal</a>). A Savings Interest Calculator helps you check different monthly amounts and time periods so you can make clear money plans.</p>
+
+<h3>3. Check Daily Discounts, Taxes, and Percentages</h3>
+<p>From seeing shop offers and sales tax to finding gain on an online store, a fast Percentage Calculator saves time and avoids easy math errors in daily life.</p>
+
+<h3>4. Keep Your Money Info Hidden</h3>
+<p>Lots of people dislike writing their income or loan details into apps that ask for your account. Online calculators on Toolora work right on your phone with no bank info needed.</p>
+
+<h3>Conclusion</h3>
+<p>Good money ways begin with clear math. With free, simple calculators on Toolora, you can plan loans, track savings, and do daily math smoothly on your phone or PC.</p>
+<a href="index.html#tools" class="modal-cta">Explore Calculators →</a>
+</article>
+<article class="full-article" id="art7">
+<a href="#all" class="back-btn">← Back to All Articles</a><br>
+<span class="blog-tag">Online Privacy • 4 min read</span>
+<h2>How to Keep Safe When Using Free Web Tools</h2>
+<p>Most days, millions of people open free online websites to fix pictures, merge PDF files, check text, and calculate numbers. While these browser tools save a lot of time, many users do not see if a site is safe before adding their private files. Following some easy steps helps you use free web tools safely with no danger to your private info.</p>
+
+<h3>1. Check for the Small Lock Picture in Your Browser</h3>
+<p>Before writing anything or choosing a file on any website, always check the top link bar. See that the website address begins with https and shows a small lock icon. This shows your link is safe and others cannot see what you do on that page.</p>
+
+<h3>2. Prefer Tools That Work Right on Your Screen</h3>
+<p>Some websites send your personal photos, ID cards, or bank PDFs to their own online computers to work on them (<a href="https://ingeniuswave.com" target="_blank" rel="nofollow sponsored" class="aff-link">Try The Genius Wave</a>). Any time you can, use modern on-screen tools like Toolora that finish all work right on your own phone or PC. When files remain on your phone, no one else keeps them.</p>
+
+<h3>3. Do Not Give Codes on Strange Sites</h3>
+<p>A real free tool never asks for your email password, bank PIN, or personal ID number only to fix a picture or count words (<a href="https://joinaimarketers.club" target="_blank" rel="nofollow sponsored" class="aff-link">Join AI Marketers Club</a>). If any strange small window asks for a secret password, close that page fast.</p>
+
+<h3>4. Read the Safety Rules and Disclaimer Pages</h3>
+<p>Good sites always tell plainly how they keep user info (<a href="https://wealthsignaloriginal.com" target="_blank" rel="nofollow sponsored" class="aff-link">Explore The Wealth Signal</a>). Reading the Privacy page takes under a minute and shows if a site stores your files or keeps your info safe.</p>
+
+<h3>Conclusion</h3>
+<p>Using free online tools is one of the simplest ways to do web work fast. By looking for a safe link, holding files on your own screen, and staying away from strange pop-ups, you can use free tools with full comfort.</p>
+<a href="index.html#tools" class="modal-cta">Explore All Tools →</a>
+</article>
+
+</section>
+<style>
+.pre-footer{background:#f9f6ff;text-align:center;padding:45px 20px;border-top:1px solid #ece3ff;color:#554477;font-size:16px}
+.pre-footer p{max-width:750px;margin:0 auto}
+footer.site-footer{background-color:#f7f2ff;color:#51416d;padding:75px 7% 30px;border-top:1px solid #e7d8ff;text-align:left}
+footer.site-footer .footer-container{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px;max-width:1300px;margin:0 auto}
+footer.site-footer .footer-brand p{color:#75658d;font-size:15px;line-height:1.8;max-width:300px;margin-top:12px}
+footer.site-footer .footer-socials{display:flex;gap:10px;margin-top:15px}
+footer.site-footer .footer-socials a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;color:#fff;text-decoration:none;font-weight:bold}
+footer.site-footer .footer-socials a.facebook{background:#1877F2}
+footer.site-footer .footer-socials a.youtube{background:#FF0000}
+footer.site-footer .footer-socials a.twitter{background:#000}
+footer.site-footer .footer-socials a.linkedin{background:#0A66C2}
+footer.site-footer .footer-socials a.pinterest{background:#E60023}
+footer.site-footer .footer-column{display:flex;flex-direction:column;gap:15px;border-left:2px solid #c69aef;padding-left:25px}
+footer.site-footer .footer-column h3{color:#54238e;font-size:19px;font-weight:700}
+footer.site-footer .footer-column a{color:#625080;font-size:15px;text-decoration:none}
+footer.site-footer .footer-bottom{text-align:center;margin-top:35px;padding-top:20px;border-top:1px solid #d8b9f2;color:#685184}
+@media(max-width:900px){footer.site-footer .footer-container{grid-template-columns:1fr}}
+</style>
+
+<div class="pre-footer"><p>Fast, reliable, and privacy-focused online utilities built to simplify your daily digital tasks. All tools run directly in your browser without storing your personal files.</p></div>
+
+<footer class="site-footer">
+<div class="footer-container">
+<div class="footer-brand">
+<a href="index.html" class="logo"><span class="logo-badge">🔧</span><span>Toolora</span></a>
+<p>Simple, useful and free online tools for everyone.</p>
+<div class="footer-socials"><a href="#" class="facebook">f</a><a href="#" class="youtube">▶</a><a href="#" class="twitter">𝕏</a><a href="#" class="linkedin">in</a><a href="#" class="pinterest">P</a></div>
+</div>
+<div class="footer-column"><h3>⚡ Quick Links</h3><a href="index.html">› Home</a><a href="index.html#tools">› All Tools</a><a href="about.html">› About Us</a><a href="contact.html">› Contact Us</a></div>
+<div class="footer-column"><h3>▱ Resources</h3><a href="blog.html">› Blog</a><a href="faq.html">› FAQs</a><a href="how-to-use.html">› How to Use</a></div>
+<div class="footer-column"><h3>♢ Legal</h3><a href="privacy.html">› Privacy Policy</a><a href="terms.html">› Terms & Conditions</a><a href="disclaimer.html">› Disclaimer</a></div>
+</div>
+<div class="footer-bottom"><p>© 2026 Toolora. All rights reserved.</p></div>
+</footer>
+</body>
+</html>

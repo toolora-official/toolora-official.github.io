@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQs | Toolora - Frequently Asked Questions</title>
+    <meta name="description" content="Find quick answers to common questions about Toolora's 300+ free online tools, privacy, mobile support, and downloads.">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, sans-serif; background: #ffffff; color: #252525; line-height: 1.6; }
+
+/* HEADER (Exact Match) */
+header { background: #f3edff; padding: 22px 8%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #dfd0ff; box-shadow: 0 2px 12px rgba(86, 48, 189, 0.08); }
+.logo { font-size: 30px; font-weight: 800; color: #4933b8; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-badge { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; background: #6254e7; color: #fff; border-radius: 50%; font-size: 18px; }
+header nav { display: flex; flex-wrap: wrap; gap: 24px; }
+header nav a { color: #432080; text-decoration: none; font-size: 15px; font-weight: 600; }
+header nav a:hover { color: #8b42d6; text-decoration: underline; }
+
+/* HERO */
+.hero { text-align: center; padding: 75px 20px 65px; background: linear-gradient(135deg, #eee7ff, #e2d5ff); }
+.hero h1 { font-size: 42px; margin-bottom: 12px; font-weight: 800; color: #51219a; }
+.hero p { font-size: 18px; color: #554477; max-width: 650px; margin: 0 auto; }
+
+/* FAQ ACCORDION */
+.faq-section { padding: 60px 8%; max-width: 950px; margin: 0 auto; }
+.faq-item { background: #ffffff; border: 1px solid #e7e0fb; border-radius: 14px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(86, 48, 189, 0.05); overflow: hidden; }
+.faq-question { width: 100%; background: none; border: none; padding: 22px 24px; text-align: left; font-size: 18px; font-weight: 700; color: #4933b8; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+.faq-question:hover { background: #faf8ff; }
+.faq-icon { font-size: 22px; font-weight: 800; color: #6254e7; transition: transform 0.2s ease; }
+.faq-answer { display: none; padding: 0 24px 22px; color: #554477; font-size: 15px; line-height: 1.75; border-top: 1px solid #f3edff; padding-top: 14px; }
+.faq-item.active .faq-answer { display: block; }
+.faq-item.active .faq-icon { transform: rotate(45deg); }
+
+.faq-cta { text-align: center; margin-top: 40px; padding: 35px 20px; background: #faf8ff; border: 1px solid #e7e0fb; border-radius: 16px; }
+.faq-cta h3 { color: #51219a; font-size: 22px; margin-bottom: 8px; }
+.faq-cta p { color: #554477; margin-bottom: 18px; }
+.faq-cta a { display: inline-block; padding: 12px 26px; background: #6254e7; color: #fff; text-decoration: none; border-radius: 10px; font-weight: 700; }
+
+/* FOOTER (Exact Match) */
+footer.site-footer { background-color: #f7f2ff; color: #51416d; padding: 75px 7% 30px; border-top: 1px solid #e7d8ff; }
+footer.site-footer .footer-container { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 40px; max-width: 1300px; margin: 0 auto; }
+footer.site-footer .footer-brand p { color: #75658d; font-size: 15px; line-height: 1.8; max-width: 300px; margin-top: 12px; }
+footer.site-footer .footer-socials { display: flex; gap: 10px; margin-top: 15px; }
+footer.site-footer .footer-socials a { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; color: #fff; text-decoration: none; font-weight: bold; }
+footer.site-footer .footer-socials a.facebook { background: #1877F2; }
+footer.site-footer .footer-socials a.youtube { background: #FF0000; }
+footer.site-footer .footer-socials a.twitter { background: #000000; }
+footer.site-footer .footer-socials a.linkedin { background: #0A66C2; }
+footer.site-footer .footer-socials a.pinterest { background: #E60023; }
+footer.site-footer .footer-column { display: flex; flex-direction: column; gap: 15px; border-left: 2px solid #c69aef; padding-left: 25px; }
+footer.site-footer .footer-column h3 { color: #54238e; font-size: 19px; font-weight: 700; }
+footer.site-footer .footer-column a { color: #625080; font-size: 15px; text-decoration: none; }
+footer.site-footer .footer-bottom { text-align: center; margin-top: 35px; padding-top: 20px; border-top: 1px solid #d8b9f2; color: #685184; }
+
+@media (max-width: 768px) { footer.site-footer .footer-container { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo"><span class="logo-badge">🔧</span><span>Toolora</span></a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#tools">Tools</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Frequently Asked Questions</h1>
+    <p>Find clear answers to common questions about Toolora and our 300+ online utilities.</p>
+</section>
+
+<section class="faq-section">
+    <div class="faq-item active">
+        <button class="faq-question" onclick="toggleFaq(this)">What is Toolora? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">Toolora is an all-in-one online utilities platform offering 300+ free tools across categories like PDF, Images, Text, Calculators, SEO, Social Media, Finance, and Web Development.</div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Are Toolora tools completely free to use? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">Yes! Every single tool on Toolora is 100% free to use with no hidden fees, trials, or paid subscriptions.</div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Are my uploaded files and data safe? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">Yes. Most Toolora utilities process your text, images, and PDF files locally inside your own web browser. Your files are never uploaded to or saved on external servers.</div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">How do I use a tool? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">Simply visit the Home or All Tools section, search or select a category, click "Open tool →" on any card, enter your text or upload your file, and click the action button to get instant results.</div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Can I use Toolora on my mobile phone or tablet? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">Absolutely. Toolora is fully responsive and works smoothly on Android phones, iPhones, iPads, tablets, and desktop computers without needing any app installation.</div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Can I download the results from PDF and Image tools? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">Yes, all file converters, compressors, QR generators, and PDF tools allow you to download your processed files directly to your device.</div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">Does Toolora require creating an account? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">No signup or registration is required. You can open any tool and start using it immediately.</div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">What should I do if a tool is not working or I want to suggest a new tool? <span class="faq-icon">+</span></button>
+        <div class="faq-answer">Try refreshing the page first or checking your file format. If the issue continues or you have an idea for a new tool, reach out via our Contact page.</div>
+    </div>
+
+    <div class="faq-cta">
+        <h3>Still Have Questions?</h3>
+        <p>Feel free to send us a message and our team will gladly help you.</p>
+        <a href="contact.html">Contact Support →</a>
+    </div>
+</section>
+
+<footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <a href="index.html" class="logo"><span class="logo-badge">🔧</span><span>Toolora</span></a>
+            <p>Simple, useful and free online tools for everyone.</p>
+            <div class="footer-socials"><a href="#" class="facebook">f</a><a href="#" class="youtube">▶</a><a href="#" class="twitter">𝕏</a><a href="#" class="linkedin">in</a><a href="#" class="pinterest">P</a></div>
+        </div>
+        <div class="footer-column"><h3>⚡ Quick Links</h3><a href="index.html">› Home</a><a href="index.html#tools">› All Tools</a><a href="about.html">› About Us</a><a href="contact.html">› Contact Us</a></div>
+        <div class="footer-column"><h3>▱ Resources</h3><a href="blog.html">› Blog</a><a href="faq.html">› FAQs</a><a href="how-to-use.html">› How to Use</a></div>
+        <div class="footer-column"><h3>♢ Legal</h3><a href="privacy.html">› Privacy Policy</a><a href="terms.html">› Terms & Conditions</a><a href="disclaimer.html">› Disclaimer</a></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 Toolora. All rights reserved.</p></div>
+</footer>
+
+<script>
+function toggleFaq(btn) {
+    btn.parentElement.classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
